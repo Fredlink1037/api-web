@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API · Atención Psicológica Integral</title>
+<meta name="description" content="API - Atención Psicológica Integral. Equipo interdisciplinario de psicología, psiquiatría y neuropsicología en Colombia. Agenda tu cita por WhatsApp.">
+
+<style>
+  :root{
+    --morado:#8a6fbf;
+    --morado-osc:#5f4a8c;
+    --verde:#a3c556;
+    --rosa:#f2a4c3;
+    --lavanda:#f4eefb;
+    --lavanda-2:#ebe2f7;
+    --texto:#4a4258;
+    --texto-suave:#7a7290;
+    --blanco:#ffffff;
+    --wpp:#25D366;
+    --radio:18px;
+    --sombra:0 10px 34px rgba(95,74,140,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--texto);background:var(--lavanda);line-height:1.65}
+  h1,h2,h3{line-height:1.25;font-weight:700}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .contenedor{max-width:1140px;margin:0 auto;padding:0 22px}
+  .seccion{padding:80px 0}
+  .seccion h2{font-size:2.05rem;color:var(--morado-osc);text-align:center;margin-bottom:10px}
+  .subtitulo{text-align:center;color:var(--texto-suave);max-width:660px;margin:0 auto 48px}
+
+  /* HEADER */
+  header{position:sticky;top:0;z-index:50;background:rgba(244,238,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--lavanda-2)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{width:52px;height:52px;border-radius:50%}
+  .logo .txt{font-weight:800;color:var(--morado-osc);font-size:1.05rem;line-height:1.1}
+  .logo .txt small{display:block;font-size:.62rem;font-weight:600;color:var(--texto-suave);letter-spacing:.2px}
+  nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+  nav ul a{font-weight:600;color:var(--texto-suave);font-size:.95rem;transition:color .2s}
+  nav ul a:hover{color:var(--morado)}
+  .btn-nav{background:var(--wpp);color:#fff;padding:10px 18px;border-radius:40px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(37,211,102,.35);transition:transform .15s}
+  .btn-nav:hover{transform:translateY(-2px)}
+  .menu-btn{display:none;background:none;border:0;font-size:1.6rem;color:var(--morado-osc);cursor:pointer}
+
+  /* HERO */
+  .hero{background:linear-gradient(150deg,#efe6fb 0%,#fbeef5 55%,#f4eefb 100%);padding:70px 0 84px;overflow:hidden}
+  .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+  .hero .badge{display:inline-block;background:#fff;color:var(--morado);font-weight:600;font-size:.85rem;padding:7px 16px;border-radius:30px;margin-bottom:22px;box-shadow:var(--sombra)}
+  .hero h1{font-size:2.7rem;color:var(--morado-osc);margin-bottom:18px}
+  .hero p{font-size:1.12rem;color:var(--texto-suave);margin-bottom:32px;max-width:520px}
+  .hero-botones{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:15px 30px;border-radius:44px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:10px;transition:transform .15s,box-shadow .2s;cursor:pointer;border:0}
+  .btn-wpp{background:var(--wpp);color:#fff;box-shadow:0 6px 20px rgba(37,211,102,.4)}
+  .btn-wpp:hover{transform:translateY(-3px)}
+  .btn-ghost{background:#fff;color:var(--morado-osc);box-shadow:var(--sombra)}
+  .btn-ghost:hover{transform:translateY(-3px)}
+  .hero-foto{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/3;background:#e9e2f5}
+  .hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s ease-in-out}
+  .hero-foto img.activo{opacity:1;animation:kenburns 7s ease-out both}
+  @keyframes kenburns{from{transform:scale(1.05)}to{transform:scale(1.13)}}
+  .hero-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:34px 20px 18px;background:linear-gradient(transparent,rgba(58,44,86,.66));color:#fff;font-weight:600;font-size:1rem}
+  .hero-puntos{position:absolute;bottom:14px;right:16px;z-index:3;display:flex;gap:7px}
+  .hero-puntos span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;transition:all .3s}
+  .hero-puntos span.activo{background:#fff;width:24px;border-radius:6px}
+
+  /* QUIENES */
+  .quienes{background:var(--blanco)}
+  .quienes-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .quienes-texto p{color:var(--texto-suave);margin-bottom:16px}
+  .valores{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+  .valor{background:var(--lavanda);border-radius:var(--radio);padding:20px}
+  .valor .ico{font-size:1.5rem}
+  .valor h4{color:var(--morado-osc);margin:8px 0 4px;font-size:1rem}
+  .valor p{font-size:.88rem;color:var(--texto-suave)}
+  .quienes-foto{border-radius:24px;overflow:hidden;box-shadow:var(--sombra);min-height:340px}
+  .quienes-foto img{width:100%;height:100%;object-fit:cover;min-height:340px}
+
+  /* SERVICIOS */
+  .servicios-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .servicio{background:#fff;border-radius:var(--radio);padding:28px 22px;box-shadow:var(--sombra);transition:transform .2s;border-top:4px solid var(--morado)}
+  .servicio:nth-child(4n+2){border-top-color:var(--verde)}
+  .servicio:nth-child(4n+3){border-top-color:var(--rosa)}
+  .servicio:nth-child(4n){border-top-color:var(--morado-osc)}
+  .servicio:hover{transform:translateY(-6px)}
+  .servicio .ico{width:56px;height:56px;border-radius:14px;background:var(--lavanda);display:grid;place-items:center;font-size:1.6rem;margin-bottom:16px}
+  .servicio h3{color:var(--morado-osc);font-size:1.05rem;margin-bottom:8px}
+  .servicio p{color:var(--texto-suave);font-size:.9rem}
+
+  /* EQUIPO */
+  .equipo{background:var(--blanco)}
+  .ciudad-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:44px}
+  .tab{padding:11px 22px;border-radius:40px;background:var(--lavanda);color:var(--texto-suave);font-weight:700;cursor:pointer;border:2px solid transparent;transition:all .2s;font-size:.92rem}
+  .tab:hover{background:var(--lavanda-2)}
+  .tab.activo{background:var(--morado);color:#fff;box-shadow:0 6px 18px rgba(138,111,191,.35)}
+  .ciudad-panel{display:none}
+  .ciudad-panel.activo{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .equipo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .persona{background:var(--lavanda);border-radius:var(--radio);padding:26px 20px;text-align:center;transition:transform .2s}
+  .persona:hover{transform:translateY(-4px)}
+  .persona .foto{width:118px;height:118px;border-radius:50%;object-fit:cover;margin:0 auto 16px;border:4px solid #fff;box-shadow:0 6px 16px rgba(95,74,140,.18)}
+  .persona .inicial{width:118px;height:118px;border-radius:50%;margin:0 auto 16px;border:4px solid #fff;box-shadow:0 6px 16px rgba(95,74,140,.18);background:linear-gradient(140deg,var(--morado),var(--rosa));color:#fff;display:grid;place-items:center;font-size:2.2rem;font-weight:800;letter-spacing:1px}
+  .persona .inicial.aliado{background:linear-gradient(140deg,#3a4a8c,#5f6fb5);font-size:.74rem;text-align:center;line-height:1.15;padding:10px}
+  .persona h4{color:var(--morado-osc);font-size:1.08rem}
+  .persona .rol{color:var(--morado);font-weight:600;font-size:.86rem;margin:4px 0 8px}
+  .persona p{color:var(--texto-suave);font-size:.84rem}
+
+  /* CTA */
+  .cta{background:linear-gradient(140deg,var(--morado),var(--morado-osc));color:#fff;text-align:center}
+  .cta h2{color:#fff}
+  .cta p{max-width:580px;margin:0 auto 30px;opacity:.94}
+
+  /* FOOTER */
+  footer{background:#3b3253;color:#d6cce8;padding:52px 0 26px;font-size:.9rem}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:30px}
+  .footer-logo{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .footer-logo img{width:48px;height:48px;border-radius:50%}
+  .footer-logo b{color:#fff;font-size:1.1rem}
+  footer h4{color:#fff;margin-bottom:14px;font-size:1rem}
+  footer a{color:#d6cce8;display:block;margin-bottom:8px;transition:color .2s}
+  footer a:hover{color:#fff}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:20px;text-align:center;opacity:.7;font-size:.82rem}
+
+  /* WHATSAPP FLOTANTE */
+  .wpp-flotante{position:fixed;bottom:24px;right:24px;z-index:60;background:var(--wpp);color:#fff;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:1.9rem;box-shadow:0 6px 22px rgba(37,211,102,.5);animation:pulso 2.4s infinite}
+  @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  @media(max-width:900px){.servicios-grid{grid-template-columns:repeat(2,1fr)}.hero .grid{grid-template-columns:1fr;gap:36px}}
+  @media(max-width:860px){
+    .quienes-grid,.footer-grid{grid-template-columns:1fr}
+    .hero h1{font-size:2.1rem}
+    nav ul{display:none;position:absolute;top:78px;left:0;right:0;background:var(--lavanda);flex-direction:column;padding:20px 22px;gap:16px;box-shadow:var(--sombra)}
+    nav ul.abierto{display:flex}
+    .menu-btn{display:block}
+    .btn-nav{display:none}
+  }
+  @media(max-width:560px){.servicios-grid{grid-template-columns:1fr}.equipo-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="contenedor nav">
+    <a href="#inicio" class="logo">
+      <img src="img/logo.jpg" alt="Logo API - Atención Psicológica Integral">
+      <span class="txt">API<small>Atención Psicológica Integral</small></span>
+    </a>
+    <nav>
+      <ul id="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#quienes">Quiénes Somos</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a class="btn-nav" href="https://wa.me/573207349545?text=Hola%2C%20quiero%20agendar%20una%20cita%20con%20API%20Atenci%C3%B3n%20Psicol%C3%B3gica%20Integral" target="_blank" rel="noopener">💬 Agendar cita</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" onclick="document.getElementById('menu').classList.toggle('abierto')">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="contenedor grid">
+    <div>
+      <span class="badge">💜 Salud mental que llega a ti</span>
+      <h1>Cuidamos tu bienestar emocional en cada etapa de la vida</h1>
+      <p>Somos un equipo interdisciplinario de psicología, psiquiatría y neuropsicología, presente en varias ciudades de Colombia y también de forma virtual.</p>
+      <div class="hero-botones">
+        <a class="btn btn-wpp" href="https://wa.me/573207349545?text=Hola%2C%20quiero%20agendar%20una%20cita%20con%20API%20Atenci%C3%B3n%20Psicol%C3%B3gica%20Integral" target="_blank" rel="noopener">💬 Agendar cita por WhatsApp</a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <div class="hero-foto" id="heroSlider">
+      <img class="activo" src="img/apoyo-2.jpg" alt="Psicóloga de API acompañando en sesión con calidez" data-cap="Acompañamiento cercano y humano">
+      <img src="img/apoyo-4.jpg" alt="Equipo interdisciplinario de API" data-cap="Un equipo interdisciplinario para ti">
+      <img src="img/apoyo-3.jpg" alt="Sesión de acompañamiento psicológico en API" data-cap="Un espacio de escucha y confianza">
+      <img src="img/apoyo-1.jpg" alt="Herramientas terapéuticas en sesión en API" data-cap="Herramientas para conocerte mejor">
+      <div class="hero-cap" id="heroCap">Acompañamiento cercano y humano</div>
+      <div class="hero-puntos" id="heroPuntos"></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section class="seccion quienes" id="quienes">
+  <div class="contenedor">
+    <h2>Quiénes Somos</h2>
+    <p class="subtitulo">Más que profesionales, somos personas que trabajan con el corazón.</p>
+    <div class="quienes-grid">
+      <div class="quienes-texto">
+        <p>En <strong>API — Atención Psicológica Integral</strong> somos un equipo interdisciplinario comprometido con la salud mental, que ofrece servicios en psicología, psiquiatría y neuropsicología, así como programas en los ámbitos empresarial, educativo y comunitario.</p>
+        <p>Acompañamos a niños, adolescentes, adultos, parejas y familias con un enfoque integral, cálido y basado en evidencia, construyendo bienestar en cada persona que confía en nosotros.</p>
+        <div class="valores">
+          <div class="valor"><div class="ico">💜</div><h4>Calidez</h4><p>Un espacio seguro, sin juicios y lleno de respeto.</p></div>
+          <div class="valor"><div class="ico">🧩</div><h4>Enfoque integral</h4><p>Psicología, psiquiatría y neuropsicología en un solo lugar.</p></div>
+          <div class="valor"><div class="ico">🌎</div><h4>Cerca de ti</h4><p>Presencia en varias ciudades y atención virtual.</p></div>
+          <div class="valor"><div class="ico">🤝</div><h4>Compromiso</h4><p>Te acompañamos durante todo el proceso.</p></div>
+        </div>
+      </div>
+      <div class="quienes-foto">
+        <img src="img/apoyo-grupal.jpg" alt="Equipo de API - Atención Psicológica Integral">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="seccion" id="servicios">
+  <div class="contenedor">
+    <h2>Nuestros Servicios</h2>
+    <p class="subtitulo">Atención especializada para cada necesidad y cada etapa de la vida.</p>
+    <div class="servicios-grid">
+      <div class="servicio"><div class="ico">🧑‍🤝‍🧑</div><h3>Acompañamiento psicológico</h3><p>Terapia para niños, adolescentes, adultos, parejas y familias.</p></div>
+      <div class="servicio"><div class="ico">➕</div><h3>Psiquiatría</h3><p>Valoración y tratamiento con enfoque médico especializado.</p></div>
+      <div class="servicio"><div class="ico">💻</div><h3>Telemedicina</h3><p>Atención psicológica online desde cualquier lugar.</p></div>
+      <div class="servicio"><div class="ico">🧠</div><h3>Evaluación neuropsicológica</h3><p>Detección y comprensión de dificultades cognitivas y del desarrollo.</p></div>
+      <div class="servicio"><div class="ico">🤰</div><h3>Asesoría perinatal y maternidad</h3><p>Apoyo emocional en embarazo, parto, posparto y lactancia.</p></div>
+      <div class="servicio"><div class="ico">🏢</div><h3>Bienestar corporativo</h3><p>Programas de salud mental y talleres para empresas.</p></div>
+      <div class="servicio"><div class="ico">🏫</div><h3>Instituciones educativas</h3><p>Salud mental integral para colegios y comunidad educativa.</p></div>
+      <div class="servicio"><div class="ico">🐾</div><h3>Certificado de mascota emocional</h3><p>Valoración profesional para animal de apoyo emocional.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="seccion equipo" id="equipo">
+  <div class="contenedor">
+    <h2>Nuestro Equipo</h2>
+    <p class="subtitulo">Profesionales que trabajan con el corazón, cerca de ti. Elige tu ciudad.</p>
+
+    <div class="ciudad-tabs">
+      <div class="tab activo" onclick="mostrarCiudad('santamarta',this)">Santa Marta</div>
+      <div class="tab" onclick="mostrarCiudad('cartagena',this)">Cartagena</div>
+      <div class="tab" onclick="mostrarCiudad('medellin',this)">Medellín</div>
+      <div class="tab" onclick="mostrarCiudad('manizales',this)">Manizales</div>
+      <div class="tab" onclick="mostrarCiudad('pereira',this)">Pereira</div>
+      <div class="tab" onclick="mostrarCiudad('barranquilla',this)">Barranquilla</div>
+      <div class="tab" onclick="mostrarCiudad('bogota',this)">Bogotá</div>
+    </div>
+
+    <!-- SANTA MARTA -->
+    <div class="ciudad-panel activo" id="santamarta">
+      <div class="equipo-grid">
+        <div class="persona"><img class="foto" src="img/kennia-osorio.jpg" alt="Kennia Osorio Pedrozo"><h4>Kennia Osorio Pedrozo</h4><div class="rol">Psicóloga</div><p>Especialización en Intervención Clínica (en curso).</p></div>
+        <div class="persona"><img class="foto" src="img/carmen-arroyo.jpg" alt="Carmen Arroyo"><h4>Carmen Arroyo</h4><div class="rol">Psicóloga</div><p>Especialista en Talento Humano.</p></div>
+        <div class="persona"><img class="foto" src="img/jinet-rivera.jpg" alt="Jinet Rivera Arza"><h4>Jinet Rivera Arza</h4><div class="rol">Psicóloga</div><p>Experiencia en centros hospitalarios, EPS e IPS.</p></div>
+        <div class="persona"><img class="foto" src="img/maria-jose-gutierrez.jpg" alt="María José Gutiérrez García"><h4>María José Gutiérrez García</h4><div class="rol">Psicóloga</div><p>Asesora académica.</p></div>
+        <div class="persona"><img class="foto" src="img/laura-medina.jpg" alt="Laura Camila Medina Gutiérrez"><h4>Laura Camila Medina Gutiérrez</h4><div class="rol">Psicóloga</div><p>Especialización en Seguridad y Salud en el Trabajo (en curso).</p></div>
+        <div class="persona"><img class="foto" src="img/yuledis-rada.jpg" alt="Yuledis Rada"><h4>Yuledis Rada</h4><div class="rol">Psicóloga</div><p>Experiencia en el área educativa.</p></div>
+        <div class="persona"><img class="foto" src="img/yuris-pena.jpg" alt="Yuris Peña"><h4>Yuris Peña</h4><div class="rol">Psicóloga</div><p>Maestría en Neuropsicología Clínica.</p></div>
+      </div>
+    </div>
+
+    <!-- CARTAGENA -->
+    <div class="ciudad-panel" id="cartagena">
+      <div class="equipo-grid">
+        <div class="persona"><img class="foto" src="img/carolina-tuiran.jpg" alt="María Carolina Tuirán Ruiz"><h4>María Carolina Tuirán Ruiz</h4><div class="rol">Psicóloga</div><p>Especialista en Psicología Clínica, enfoque humanista.</p></div>
+        <div class="persona"><img class="foto" src="img/saudy-becerra.jpg" alt="Saudy Magdiel Becerra García"><h4>Saudy Magdiel Becerra García</h4><div class="rol">Psicóloga</div><p>Enfoque psicodinámico.</p></div>
+        <div class="persona"><img class="foto" src="img/yina-cambindo.jpg" alt="Yina Cambindo Ballestero"><h4>Yina Cambindo Ballestero</h4><div class="rol">Licenciada en Pedagogía Infantil</div><p>Experiencia en estimulación cognitiva.</p></div>
+        <div class="persona"><img class="foto" src="img/cruz-navarro.jpg" alt="Cruz María Navarro"><h4>Cruz María Navarro</h4><div class="rol">Lingüística y Literatura</div><p>Especialista en Pedagogía y Docencia.</p></div>
+        <div class="persona"><img class="foto" src="img/maria-alexandra-nieto.jpg" alt="María Alexandra Nieto Arroyo"><h4>María Alexandra Nieto Arroyo</h4><div class="rol">Lic. en Educación Básica</div><p>Énfasis en Ciencias Sociales.</p></div>
+        <div class="persona"><img class="foto" src="img/luzcerli-contreras.jpg" alt="Luzcerli Contreras Fernández"><h4>Luzcerli Contreras Fernández</h4><div class="rol">Trabajadora Social</div><p>Máster en Educación.</p></div>
+      </div>
+    </div>
+
+    <!-- MEDELLÍN -->
+    <div class="ciudad-panel" id="medellin">
+      <div class="equipo-grid">
+        <div class="persona"><img class="foto" src="img/luz-marin.jpg" alt="Luz Aida Marín Santa"><h4>Luz Aida Marín Santa</h4><div class="rol">Psicóloga</div><p>Maestría en Psicología con profundización en clínica, especialista en Terapia Sistémica.</p></div>
+        <div class="persona"><img class="foto" src="img/leidy-arroyave.jpg" alt="Leidy Arroyave"><h4>Leidy Arroyave</h4><div class="rol">Psicóloga</div><p>Especialista en Talento Humano.</p></div>
+        <div class="persona"><img class="foto" src="img/michel-garcia.jpg" alt="Michel García Viana"><h4>Michel García Viana</h4><div class="rol">Psicóloga</div><p>Enfoque humanista.</p></div>
+        <div class="persona"><img class="foto" src="img/maria-alejandra-cobaleda.jpg" alt="María Alejandra Cobaleda"><h4>María Alejandra Cobaleda</h4><div class="rol">Psicóloga</div><p>Enfoque humanista.</p></div>
+      </div>
+    </div>
+
+    <!-- MANIZALES -->
+    <div class="ciudad-panel" id="manizales">
+      <div class="equipo-grid">
+        <div class="persona"><img class="foto" src="img/yara-fuenmayor.jpg" alt="Yara Fuenmayor"><h4>Yara Fuenmayor</h4><div class="rol">Directora · Psicóloga y abogada</div><p>Especialista en Pedagogía y Docencia; Maestría en Neuropsicología Clínica (en curso).</p></div>
+        <div class="persona"><img class="foto" src="img/mariana-gallo.jpg" alt="Mariana Gallo"><h4>Mariana Gallo</h4><div class="rol">Psicóloga</div><p>Especialista en Estudios Interdisciplinarios en Duelo.</p></div>
+        <div class="persona"><div class="inicial aliado">Like por<br>la Vida</div><h4>Fundación Like por la Vida</h4><div class="rol">Aliado estratégico</div><p>Psicólogos y psiquiatras aliados para la atención en psiquiatría.</p></div>
+      </div>
+    </div>
+
+    <!-- PEREIRA -->
+    <div class="ciudad-panel" id="pereira">
+      <div class="equipo-grid">
+        <div class="persona"><img class="foto" src="img/diana-salazar.jpg" alt="Diana Carolina Salazar Alzate"><h4>Diana Carolina Salazar Alzate</h4><div class="rol">Psicóloga</div><p>Máster en Terapias de Tercera Generación.</p></div>
+        <div class="persona"><img class="foto" src="img/maria-camila-grisales.jpg" alt="María Camila Grisales"><h4>María Camila Grisales</h4><div class="rol">Psicóloga</div><p>Especialista en Gerencia de Servicios de Salud.</p></div>
+      </div>
+    </div>
+
+    <!-- BARRANQUILLA -->
+    <div class="ciudad-panel" id="barranquilla">
+      <div class="equipo-grid">
+        <div class="persona"><img class="foto" src="img/darli-consuegra.jpg" alt="Darli Consuegra"><h4>Darli Consuegra</h4><div class="rol">Psicóloga</div><p>Enfoque cognitivo conductual.</p></div>
+      </div>
+    </div>
+
+    <!-- BOGOTÁ -->
+    <div class="ciudad-panel" id="bogota">
+      <div class="equipo-grid">
+        <div class="persona"><div class="inicial">NC</div><h4>Natalia Casas</h4><div class="rol">Psicóloga</div><p>Máster en Terapias de Tercera Generación.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="seccion cta">
+  <div class="contenedor">
+    <h2>¿List@ para dar el primer paso?</h2>
+    <p>Agendar tu cita es rápido y sencillo. Escríbenos por WhatsApp y con gusto te orientamos hacia el profesional ideal para ti.</p>
+    <a class="btn btn-wpp" href="https://wa.me/573207349545?text=Hola%2C%20quiero%20agendar%20una%20cita%20con%20API%20Atenci%C3%B3n%20Psicol%C3%B3gica%20Integral" target="_blank" rel="noopener" style="background:#fff;color:var(--morado-osc)">💬 Agendar mi cita ahora</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="contenedor">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img src="img/logo.jpg" alt="Logo API"><b>API</b></div>
+        <p style="color:#d6cce8">Atención Psicológica Integral. Construyendo bienestar en cada etapa de la vida.</p>
+      </div>
+      <div>
+        <h4>Enlaces</h4>
+        <a href="#inicio">Inicio</a>
+        <a href="#quienes">Quiénes Somos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#equipo">Equipo</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="https://wa.me/573207349545" target="_blank" rel="noopener">💬 WhatsApp: 320 734 9545</a>
+        <a href="https://instagram.com/api_psicologiainmediata" target="_blank" rel="noopener">📷 @api_psicologiainmediata</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="anio"></span> API · Atención Psicológica Integral. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<a class="wpp-flotante" href="https://wa.me/573207349545?text=Hola%2C%20quiero%20agendar%20una%20cita%20con%20API%20Atenci%C3%B3n%20Psicol%C3%B3gica%20Integral" target="_blank" rel="noopener" aria-label="Agendar cita por WhatsApp">💬</a>
+
+<script>
+  function mostrarCiudad(id, el){
+    document.querySelectorAll('.ciudad-panel').forEach(p=>p.classList.remove('activo'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('activo'));
+    document.getElementById(id).classList.add('activo');
+    el.classList.add('activo');
+  }
+  // Slideshow del inicio: una imagen a la vez, con desvanecimiento suave
+  (function(){
+    var sl=document.getElementById('heroSlider');
+    if(!sl) return;
+    var imgs=Array.prototype.slice.call(sl.querySelectorAll('img'));
+    var cap=document.getElementById('heroCap');
+    var puntos=document.getElementById('heroPuntos');
+    var i=0, timer=null;
+    imgs.forEach(function(im,idx){
+      var d=document.createElement('span');
+      if(idx===0) d.className='activo';
+      d.addEventListener('click',function(){mostrar(idx);reiniciar();});
+      puntos.appendChild(d);
+    });
+    var dots=puntos.querySelectorAll('span');
+    function mostrar(n){
+      imgs[i].classList.remove('activo'); dots[i].classList.remove('activo');
+      i=(n+imgs.length)%imgs.length;
+      imgs[i].classList.add('activo'); dots[i].classList.add('activo');
+      if(cap) cap.textContent = imgs[i].getAttribute('data-cap') || '';
+    }
+    function auto(){ timer=setInterval(function(){mostrar(i+1);}, 4800); }
+    function reiniciar(){ clearInterval(timer); auto(); }
+    auto();
+    sl.addEventListener('mouseenter',function(){clearInterval(timer);});
+    sl.addEventListener('mouseleave',auto);
+  })();
+
+  document.getElementById('anio').textContent = new Date().getFullYear();
+  document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('abierto')));
+</script>
+
+</body>
+</html>
