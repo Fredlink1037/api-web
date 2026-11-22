@@ -1,0 +1,68 @@
+# ============================================================
+# Configuración del panel de Artículos (Decap CMS)
+# ============================================================
+
+backend:
+  name: github
+  repo: Fredlink1037/api-web
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+# Dónde se guardan las imágenes que se suban desde el panel
+media_folder: "img/articulos"
+public_folder: "img/articulos"
+
+locale: "es"
+publish_mode: simple
+
+collections:
+  - name: "articulos"
+    label: "Artículos y Guías"
+    label_singular: "Artículo"
+    description: "Recomendaciones y guías que se publican en el blog de la página."
+    folder: "content/articulos"
+    create: true
+    extension: "md"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: title
+    sortable_fields: ["date", "title"]
+    fields:
+      - label: "Título"
+        name: "title"
+        widget: "string"
+        hint: "El título principal del artículo."
+
+      - label: "Fecha de publicación"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "DD/MM/YYYY"
+        time_format: false
+
+      - label: "Autor"
+        name: "autor"
+        widget: "string"
+        default: "Equipo API"
+
+      - label: "Categoría"
+        name: "categoria"
+        widget: "select"
+        options: ["Recomendaciones", "Guías", "Novedades"]
+        default: "Recomendaciones"
+
+      - label: "Imagen de portada"
+        name: "imagen"
+        widget: "image"
+        required: false
+        hint: "Aparece arriba del artículo y en la tarjeta del blog. Puedes subir una foto desde tu computador."
+
+      - label: "Resumen breve"
+        name: "resumen"
+        widget: "text"
+        hint: "1 o 2 líneas. Aparece en la tarjeta del artículo antes de abrirlo."
+
+      - label: "Contenido del artículo"
+        name: "body"
+        widget: "markdown"
+        hint: "Aquí escribes el artículo completo, con el mismo formato de Word: negritas, títulos, listas, imágenes."
