@@ -102,6 +102,9 @@
   .btn-comp.fb{background:#1877f2}
   .btn-comp.x{background:#111}
   .btn-comp.ln{background:#0a66c2}
+  .btn-comp.ig{background:linear-gradient(45deg,#f09433 0%,#e6683c 28%,#dc2743 55%,#cc2366 78%,#bc1888 100%)}
+  .aviso-ig{display:none;margin-top:12px;background:#fff;border-radius:12px;padding:12px 16px;font-size:.88rem;color:var(--texto-suave);box-shadow:var(--sombra)}
+  .aviso-ig.visible{display:block}
   .btn-comp.copiar{background:var(--morado)}
   .btn-comp.nativo{background:var(--morado-osc);display:none}
   #listaArticulos.oculto{display:none}
@@ -193,9 +196,11 @@
           <a class="btn-comp fb" id="cFb" target="_blank" rel="noopener">Facebook</a>
           <a class="btn-comp x" id="cX" target="_blank" rel="noopener">X</a>
           <a class="btn-comp ln" id="cLn" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="btn-comp ig" id="cIg" type="button">📷 Instagram</button>
           <button class="btn-comp copiar" id="cCopiar" type="button">🔗 Copiar enlace</button>
           <button class="btn-comp nativo" id="cNativo" type="button">📲 Compartir</button>
         </div>
+        <div class="aviso-ig" id="avisoIg">✅ Copiamos el enlace. Instagram no permite compartir enlaces directo desde una página web: abre Instagram y pégalo en una historia (con el sticker "Enlace"), en un mensaje o en tu biografía.</div>
       </div>
     </article>
 
@@ -336,8 +341,7 @@ function prepararCompartir(a){
   document.getElementById('cX').href = 'https://twitter.com/intent/tweet?url=' + enc(url) + '&text=' + enc(titulo);
   document.getElementById('cLn').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(url);
 
-  const btnCopiar = document.getElementById('cCopiar');
-  btnCopiar.onclick = async () => {
+  const copiar = async () => {
     try{
       await navigator.clipboard.writeText(url);
     }catch(e){
@@ -346,8 +350,23 @@ function prepararCompartir(a){
       try{ document.execCommand('copy'); }catch(_){}
       t.remove();
     }
+  };
+
+  const btnCopiar = document.getElementById('cCopiar');
+  btnCopiar.onclick = async () => {
+    await copiar();
     btnCopiar.textContent = '✅ ¡Enlace copiado!';
     setTimeout(() => { btnCopiar.textContent = '🔗 Copiar enlace'; }, 2200);
+  };
+
+  // Instagram no tiene botón oficial para compartir enlaces desde una web:
+  // se copia el enlace y se abre Instagram para pegarlo.
+  const aviso = document.getElementById('avisoIg');
+  aviso.classList.remove('visible');
+  document.getElementById('cIg').onclick = async () => {
+    await copiar();
+    aviso.classList.add('visible');
+    window.open('https://www.instagram.com/', '_blank', 'noopener');
   };
 
   const btnNativo = document.getElementById('cNativo');
