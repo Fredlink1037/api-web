@@ -92,6 +92,18 @@
   .cuerpo-articulo a{color:var(--morado);text-decoration:underline}
   .cuerpo-articulo img{border-radius:14px;margin:20px 0}
   .cuerpo-articulo blockquote{border-left:4px solid var(--morado);padding:6px 20px;color:var(--texto-suave);font-style:italic;margin:20px 0}
+  /* COMPARTIR */
+  .compartir{margin-top:38px;padding-top:26px;border-top:1px solid var(--lavanda-2)}
+  .compartir h4{color:var(--morado-osc);font-size:1rem;margin-bottom:14px}
+  .compartir .botones{display:flex;flex-wrap:wrap;gap:10px}
+  .btn-comp{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:30px;font-weight:700;font-size:.9rem;color:#fff;border:0;cursor:pointer;transition:transform .15s,opacity .2s;font-family:inherit}
+  .btn-comp:hover{transform:translateY(-2px);opacity:.92}
+  .btn-comp.wpp{background:var(--wpp)}
+  .btn-comp.fb{background:#1877f2}
+  .btn-comp.x{background:#111}
+  .btn-comp.ln{background:#0a66c2}
+  .btn-comp.copiar{background:var(--morado)}
+  .btn-comp.nativo{background:var(--morado-osc);display:none}
   #listaArticulos.oculto{display:none}
   .lista-header.oculto{display:none}
 
@@ -173,6 +185,18 @@
       <div class="meta" id="lArtMeta"></div>
       <img id="lArtPortada" class="portada-grande" style="display:none">
       <div class="cuerpo-articulo" id="lArtCuerpo"></div>
+
+      <div class="compartir">
+        <h4>Comparte este artículo</h4>
+        <div class="botones">
+          <a class="btn-comp wpp" id="cWpp" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn-comp fb" id="cFb" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn-comp x" id="cX" target="_blank" rel="noopener">X</a>
+          <a class="btn-comp ln" id="cLn" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="btn-comp copiar" id="cCopiar" type="button">🔗 Copiar enlace</button>
+          <button class="btn-comp nativo" id="cNativo" type="button">📲 Compartir</button>
+        </div>
+      </div>
     </article>
 
   </div>
@@ -254,7 +278,7 @@ function parseArticulo(texto, nombreArchivo){
       }
       valor = partes.join(' ').replace(/\s+/g, ' ').trim();
     } else {
-      valor = valor.replace(/^["']|["']$/g, '');
+      valor = valor.replace(/^["']|["']$/g, '').replace(/\\"/g, '"');
     }
     datos[clave] = valor;
   }
@@ -292,6 +316,47 @@ function tarjetaHTML(a){
 
 let ARTICULOS = [];
 
+// Mismo cálculo que hace build.js para nombrar la página de cada artículo
+function slugASCII(s){
+  return String(s || '')
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+// Prepara los botones de compartir del artículo abierto.
+// El enlace apunta a /articulo/<nombre>.html, que muestra la vista previa en redes.
+function prepararCompartir(a){
+  const url = location.origin + '/articulo/' + slugASCII(a.slug) + '.html';
+  const titulo = a.title || 'Artículo de API';
+  const enc = encodeURIComponent;
+  document.getElementById('cWpp').href = 'https://wa.me/?text=' + enc(titulo + ' ' + url);
+  document.getElementById('cFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url);
+  document.getElementById('cX').href = 'https://twitter.com/intent/tweet?url=' + enc(url) + '&text=' + enc(titulo);
+  document.getElementById('cLn').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(url);
+
+  const btnCopiar = document.getElementById('cCopiar');
+  btnCopiar.onclick = async () => {
+    try{
+      await navigator.clipboard.writeText(url);
+    }catch(e){
+      const t = document.createElement('textarea');
+      t.value = url; document.body.appendChild(t); t.select();
+      try{ document.execCommand('copy'); }catch(_){}
+      t.remove();
+    }
+    btnCopiar.textContent = '✅ ¡Enlace copiado!';
+    setTimeout(() => { btnCopiar.textContent = '🔗 Copiar enlace'; }, 2200);
+  };
+
+  const btnNativo = document.getElementById('cNativo');
+  if(navigator.share){
+    btnNativo.style.display = 'inline-flex';
+    btnNativo.onclick = () => { navigator.share({title: titulo, text: titulo, url}).catch(() => {}); };
+  }
+}
+
 function abrirArticulo(slug){
   const a = ARTICULOS.find(x => x.slug === slug);
   if(!a) return;
@@ -302,6 +367,7 @@ function abrirArticulo(slug){
   const img = document.getElementById('lArtPortada');
   if(a.imagen){ img.src = a.imagen; img.style.display = 'block'; } else { img.style.display = 'none'; }
   document.getElementById('lArtCuerpo').innerHTML = window.marked ? marked.parse(a.body || '') : (a.body||'').replace(/\n/g,'<br>');
+  prepararCompartir(a);
   listaEl.classList.add('oculto');
   lectorEl.classList.add('activo');
   window.scrollTo({top:0, behavior:'smooth'});
