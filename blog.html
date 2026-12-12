@@ -98,6 +98,8 @@
   .compartir .botones{display:flex;flex-wrap:wrap;gap:10px}
   .btn-comp{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:30px;font-weight:700;font-size:.9rem;color:#fff;border:0;cursor:pointer;transition:transform .15s,opacity .2s;font-family:inherit}
   .btn-comp:hover{transform:translateY(-2px);opacity:.92}
+  .btn-comp svg{width:18px;height:18px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .btn-comp svg .relleno{fill:#fff;stroke:none}
   .btn-comp.wpp{background:var(--wpp)}
   .btn-comp.fb{background:#1877f2}
   .btn-comp.x{background:#111}
@@ -192,13 +194,13 @@
       <div class="compartir">
         <h4>Comparte este artículo</h4>
         <div class="botones">
-          <a class="btn-comp wpp" id="cWpp" target="_blank" rel="noopener">💬 WhatsApp</a>
-          <a class="btn-comp fb" id="cFb" target="_blank" rel="noopener">Facebook</a>
-          <a class="btn-comp x" id="cX" target="_blank" rel="noopener">X</a>
-          <a class="btn-comp ln" id="cLn" target="_blank" rel="noopener">LinkedIn</a>
-          <button class="btn-comp ig" id="cIg" type="button">📷 Instagram</button>
-          <button class="btn-comp copiar" id="cCopiar" type="button">🔗 Copiar enlace</button>
-          <button class="btn-comp nativo" id="cNativo" type="button">📲 Compartir</button>
+          <a class="btn-comp wpp" id="cWpp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp</a>
+          <a class="btn-comp fb" id="cFb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a>
+          <a class="btn-comp x" id="cX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="relleno" d="M18 2h3l-7.5 8.6L22 22h-6.6l-5.2-6.8L4.2 22H1l8-9.2L1 2h6.8l4.7 6.2zM16.6 20h1.8L6.5 3.9H4.6z"/></svg>X</a>
+          <a class="btn-comp ln" id="cLn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+          <button class="btn-comp ig" id="cIg" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram</button>
+          <button class="btn-comp copiar" id="cCopiar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Copiar enlace</span></button>
+          <button class="btn-comp nativo" id="cNativo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartir</button>
         </div>
         <div class="aviso-ig" id="avisoIg">✅ Copiamos el enlace. Instagram no permite compartir enlaces directo desde una página web: abre Instagram y pégalo en una historia (con el sticker "Enlace"), en un mensaje o en tu biografía.</div>
       </div>
@@ -355,18 +357,33 @@ function prepararCompartir(a){
   const btnCopiar = document.getElementById('cCopiar');
   btnCopiar.onclick = async () => {
     await copiar();
-    btnCopiar.textContent = '✅ ¡Enlace copiado!';
-    setTimeout(() => { btnCopiar.textContent = '🔗 Copiar enlace'; }, 2200);
+    const t = btnCopiar.querySelector('span');
+    t.textContent = '¡Enlace copiado!';
+    setTimeout(() => { t.textContent = 'Copiar enlace'; }, 2200);
   };
 
-  // Instagram no tiene botón oficial para compartir enlaces desde una web:
-  // se copia el enlace y se abre Instagram para pegarlo.
+  // Instagram no permite precargar un enlace desde una página web, así que se copia
+  // el enlace y se abre Instagram. En el celular intenta abrir directo la cámara de
+  // historias de la app; si no la tiene instalada, abre instagram.com.
   const aviso = document.getElementById('avisoIg');
   aviso.classList.remove('visible');
+  const esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  aviso.textContent = esMovil
+    ? '✅ Copiamos el enlace. En tu historia toca el sticker "Enlace", pega el enlace y publícala.'
+    : '✅ Copiamos el enlace. Abre Instagram en tu celular y pégalo en una historia (sticker "Enlace"), un mensaje o tu biografía.';
   document.getElementById('cIg').onclick = async () => {
     await copiar();
     aviso.classList.add('visible');
-    window.open('https://www.instagram.com/', '_blank', 'noopener');
+    if(esMovil){
+      const inicio = Date.now();
+      window.location.href = 'instagram://story-camera';
+      setTimeout(() => {
+        // Si la app no se abrió (la página sigue visible), se abre la web de Instagram
+        if(!document.hidden && Date.now() - inicio < 2500) window.open('https://www.instagram.com/', '_blank', 'noopener');
+      }, 1500);
+    } else {
+      window.open('https://www.instagram.com/', '_blank', 'noopener');
+    }
   };
 
   const btnNativo = document.getElementById('cNativo');
