@@ -368,22 +368,27 @@ function prepararCompartir(a){
   const aviso = document.getElementById('avisoIg');
   aviso.classList.remove('visible');
   const esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  aviso.textContent = esMovil
-    ? '✅ Copiamos el enlace. En tu historia toca el sticker "Enlace", pega el enlace y publícala.'
-    : '✅ Copiamos el enlace. Abre Instagram en tu celular y pégalo en una historia (sticker "Enlace"), un mensaje o tu biografía.';
+  const esAndroid = /Android/i.test(navigator.userAgent);
+  aviso.innerHTML = (esMovil
+    ? '<b>✅ Enlace copiado.</b> Ahora:<ol style="margin:8px 0 12px 20px"><li>Pulsa <b>Abrir Instagram</b>.</li><li>Crea tu historia (foto o texto).</li><li>Toca el sticker <b>Enlace</b> 🔗 y <b>pega</b> el enlace.</li><li>Publica tu historia.</li></ol>'
+    : '<b>✅ Enlace copiado.</b> Abre Instagram en tu celular y pégalo en una historia (sticker <b>Enlace</b>), en un mensaje o en tu biografía.<div style="height:10px"></div>')
+    + '<a class="btn-comp ig" id="abrirIg" target="_blank" rel="noopener" href="https://www.instagram.com/">Abrir Instagram</a>';
+  document.getElementById('abrirIg').onclick = (ev) => {
+    if(!esMovil) return;                       // en computador abre instagram.com en otra pestaña
+    ev.preventDefault();
+    // Intenta abrir la app (cámara de historias); si no está instalada, abre instagram.com
+    const inicio = Date.now();
+    window.location.href = esAndroid
+      ? 'intent://story-camera#Intent;scheme=instagram;package=com.instagram.android;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2F;end'
+      : 'instagram://story-camera';
+    setTimeout(() => {
+      if(!document.hidden && Date.now() - inicio < 2500) window.open('https://www.instagram.com/', '_blank', 'noopener');
+    }, 1500);
+  };
   document.getElementById('cIg').onclick = async () => {
-    await copiar();
+    await copiar();                            // 1.er toque: copia el enlace y muestra los pasos
     aviso.classList.add('visible');
-    if(esMovil){
-      const inicio = Date.now();
-      window.location.href = 'instagram://story-camera';
-      setTimeout(() => {
-        // Si la app no se abrió (la página sigue visible), se abre la web de Instagram
-        if(!document.hidden && Date.now() - inicio < 2500) window.open('https://www.instagram.com/', '_blank', 'noopener');
-      }, 1500);
-    } else {
-      window.open('https://www.instagram.com/', '_blank', 'noopener');
-    }
+    aviso.scrollIntoView({behavior:'smooth', block:'center'});
   };
 
   const btnNativo = document.getElementById('cNativo');
