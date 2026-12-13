@@ -1,6 +1,5 @@
 ---
-title: "Cuando el futuro se convierte en una amenaza: aprender a vivir sin tener
-  todas las respuestas"
+title: "Cuando el futuro se convierte en ansiedad anticipatorio "
 date: 2026-12-13
 autor: "Equipo API - Yara Fuenmayor Gonzalez "
 categoria: Guías
