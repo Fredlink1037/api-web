@@ -1,5 +1,5 @@
 ---
-title: "Cuando el futuro se convierte en ansiedad anticipatorio "
+title: Cuando el futuro se convierte en ansiedad anticipatoria
 date: 2026-12-13
 autor: "Equipo API - Yara Fuenmayor Gonzalez "
 categoria: Guías
